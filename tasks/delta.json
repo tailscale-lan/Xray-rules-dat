@@ -27,5 +27,49 @@
 			"blocked-in-ru-expand",
 			"antifilter-list-full"
 		]
+	},
+	{
+		"name": "delta-reject.dat",
+		"mode": "allowlist",
+		"lists": [
+			"reject",
+			"reject-extra",
+			"reject-phishing"
+		]
+	},
+	{
+		"name": "delta-service.dat",
+		"mode": "allowlist",
+		"lists": [
+			"sogouinput",
+			"speedtest",
+			"cdn",
+			"stream",
+			"stream-us",
+			"stream-eu",
+			"stream-jp",
+			"stream-kr",
+			"stream-hk",
+			"stream-tw",
+			"stream-biliintl",
+			"ai",
+			"apple-intelligence",
+			"telegram",
+			"apple-cdn",
+			"apple-services",
+			"apple-cn",
+			"icloud-private-relay",
+			"microsoft-cdn",
+			"microsoft",
+			"neteasemusic",
+			"download",
+			"game-download",
+			"lan",
+			"domestic",
+			"domestic-cdn",
+			"direct",
+			"gitlab",
+			"global"
+		]
 	}
 ]

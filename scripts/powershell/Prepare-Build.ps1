@@ -6,6 +6,8 @@ Write-Host "Building GeoSite Extract-ABP..."
 go build -v -trimpath -o ".\extract-abp.exe" ".\tool\abpextract\main.go"
 Write-Host "Building GeoSite Extract-DNSMasq..."
 go build -v -trimpath -o ".\extract-dnsmasq.exe" ".\tool\dnsmasqextract\main.go"
+Write-Host "Building GeoSite Extract-Surge..."
+go build -v -trimpath -o ".\extract-surge.exe" ".\tool\surgeextract\main.go"
 Write-Host "Building GeoSite Sanitizer..."
 go build -v -trimpath -o ".\sanitize.exe" ".\tool\sanitizer\main.go"
 

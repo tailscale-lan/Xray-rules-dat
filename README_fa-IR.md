@@ -40,7 +40,7 @@
 
 | دسته‌بندی | توضیحات | شامل‌شده در | شامل | یادداشت |
 |---|---|---|---|---|
-| شاخص‌های دادهٔ منطبق با `domain-list-community` | مجموعهٔ کامل داده‌های `v2fly/domain-list-community` | | | هیچ تغییری در شاخص‌های دادهٔ مربوطه اعمال نشده است. |
+| شاخص‌های دادهٔ منطبق با `domain-list-community` | مجموعهٔ کامل داده‌های `v2fly/domain-list-community` | | | بدون تغییر، به‌جز پنج دسته‌بندی تکمیل‌شده با Sukka Ruleset و دسته‌بندی‌هایی که آن‌ها را در بر دارند (پایین را ببینید). |
 | `gfwlist-cn` | داده‌های برگرفته از GFWList که با ابزار `abpextract` به قالبی سازگار با معناشناسی GeoSite تبدیل شده‌اند | `blocked-in-cn`، `blocked-in-cn-expand` | | |
 | `dnsmasq-china-list` | دامنه‌های مربوط به سرزمین اصلی چین از `felixonmars/dnsmasq-china-list` که با ابزار `dnsmasqextract` به فهرست دامنه تبدیل شده‌اند | `located-in-cn-expand` | | استفادهٔ هم‌زمان با `cn`، `tld-cn` یا `geosite-cn` توصیه نمی‌شود. |
 | `greatfire-list-cn` | داده‌های برگرفته از GreatFire.org که توسط پروژهٔ `Loyalsoldier/cn-blocked-domain` تبدیل شده‌اند | `blocked-in-cn-expand` | | |
@@ -66,6 +66,81 @@
 | `located-in-ir-expand` | فهرست سفید گسترش‌یافتهٔ ایران | | `located-in-ir`, `iran-hosted-domains` | |
 | `located-in-ru` | فهرست سفید روسیه | | `category-ru`, `available-only-in-ru` | |
 
+#### دسته‌بندی‌های Sukka Ruleset
+
+نسخهٔ گسترش‌یافته دسته‌بندی‌های زیر را نیز در بر دارد که با ابزار `surgeextract` از [Sukka Ruleset](https://github.com/SukkaW/Surge) تبدیل شده‌اند. این دسته‌بندی‌ها در نسخهٔ استاندارد وجود ندارند. قواعدی که در GeoSite قابل بیان نیستند (IP، نام پردازه، User-Agent و URL) کنار گذاشته می‌شوند.
+
+| دسته‌بندی | توضیح |
+|---|---|
+| `reject` | تبلیغات، ردیاب‌ها و بدافزارها |
+| `reject-extra` | فهرست مسدودسازی تکمیلی؛ همراه با `reject` استفاده شود |
+| `reject-phishing` | وب‌سایت‌های فیشینگ |
+| `sogouinput` | جمع‌آوری داده توسط Sogou Input؛ مسدودکردن آن همگام‌سازی حساب و به‌روزرسانی واژه‌نامه را مختل می‌کند |
+| `cdn` | CDN فایل‌های ایستا و فضاهای ذخیره‌سازی ابری |
+| `stream` | همهٔ سرویس‌های پخش |
+| `stream-us` `stream-eu` `stream-jp` `stream-kr` `stream-hk` `stream-tw` `stream-biliintl` | سرویس‌های پخش به تفکیک منطقه؛ چند قاعدهٔ `stream-tw` در `stream` نیست |
+| `ai` | سرویس‌های هوش مصنوعی |
+| `apple-cdn` `apple-cn` `apple-services` | CDN اپل در سرزمین اصلی چین، سرویس‌های اپل در سرزمین اصلی چین، سایر سرویس‌های اپل |
+| `icloud-private-relay` | iCloud Private Relay |
+| `microsoft-cdn` | CDN مایکروسافت در سرزمین اصلی چین |
+| `neteasemusic` | NetEase Cloud Music |
+| `download` `game-download` | دانلود نرم‌افزار، به‌روزرسانی سیستم و بازی |
+| `lan` | دامنه‌های شبکهٔ محلی |
+| `domestic` `domestic-cdn` | سرویس‌ها و CDNهای رایج سرزمین اصلی چین |
+| `direct` | سرویس‌هایی که همیشه باید مستقیم متصل شوند |
+| `global` | سرویس‌های رایج خارج از سرزمین اصلی چین، شامل حدود ۱۰۰ دامنهٔ سطح بالا به‌طور کامل |
+| `speedtest` `microsoft` `telegram` `apple-intelligence` `gitlab` | همان دسته‌بندی‌های بالادستی به‌همراه قواعد Sukka Ruleset. دسته‌بندی‌های بالادستی که آن‌ها را در بر دارند، مانند `geolocation-!cn`، نیز بزرگ‌تر می‌شوند |
+
+`domestic` را پیش از `global` قرار دهید؛ در غیر این صورت دامنه‌هایی مانند `jd.hk` با دامنهٔ سطح بالای موجود در `global` مطابقت پیدا می‌کنند.
+
+این دسته‌بندی‌ها در فایل‌های جداگانه نیز ارائه می‌شوند تا در کنار نسخهٔ استاندارد استفاده شوند: `delta-reject.dat` شامل `reject`، `reject-extra` و `reject-phishing` است و `delta-service.dat` بقیه را در بر دارد.
+
+#### استفاده در Remnawave
+
+در Remnawave Node نسخهٔ 3.1.0 یا جدیدتر، بخش زیر را با Config Profile ادغام کنید. نود پیش از اجرای Xray فایل‌های ناموجود را دانلود می‌کند و سپس Xray آن‌ها را طبق زمان‌بندی به‌روز می‌کند. برچسب‌های خروجی را با برچسب‌های خود جایگزین کنید.
+
+```json
+{
+  "geodata": {
+    "cron": "30 4 * * *",
+    "assets": [
+      {
+        "url": "https://raw.githubusercontent.com/tailscale-lan/Xray-rules-dat/release/geosite/delta/delta-reject.dat",
+        "file": "delta-reject.dat"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tailscale-lan/Xray-rules-dat/release/geosite/delta/delta-service.dat",
+        "file": "delta-service.dat"
+      }
+    ]
+  },
+  "routing": {
+    "rules": [
+      { "domain": ["ext:delta-reject.dat:reject"], "outboundTag": "BLOCK" },
+      { "domain": ["ext:delta-service.dat:ai", "ext:delta-service.dat:stream"], "outboundTag": "DIRECT" }
+    ]
+  }
+}
+```
+
+در اینجا از نشانی `.dat` استفاده کنید، نه `.dat.gz`؛ زیرا فایل در نخستین دانلود از حالت فشرده خارج نمی‌شود. نخستین دانلود هر فایل نیز باید ظرف ۱۵ ثانیه تمام شود، وگرنه Xray اجرا نمی‌شود.
+
+اگر سرعت دانلود نود پایین است یا به همهٔ دسته‌بندی‌های نسخهٔ گسترش‌یافته نیاز دارید، فایل را روی میزبان دانلود و سپس mount کنید. ابتدا فایل را از حالت فشرده خارج کنید، فقط همین فایل را mount کنید نه کل پوشه را، و پس از هر به‌روزرسانی کانتینر را راه‌اندازی مجدد کنید.
+
+```sh
+curl -fL --retry 3 -o geosite-expand.dat.gz https://raw.githubusercontent.com/tailscale-lan/Xray-rules-dat/release/geosite/geosite-expand.dat.gz
+gzip -df geosite-expand.dat.gz
+```
+
+```yaml
+services:
+  remnanode:
+    volumes:
+      - './geosite-expand.dat:/usr/local/share/xray/geosite-expand.dat:ro'
+```
+
+سپس آن را به شکل `ext:geosite-expand.dat:reject` به کار ببرید. پیش از افزودن قواعد، فایل باید روی همهٔ نودهایی که از این Config Profile استفاده می‌کنند موجود باشد.
+
 ## ساخت
 
 ابتدا در ریشهٔ مخزن، پوشهٔ `./data` را ایجاد کنید. این پوشه باید شامل فایل‌های اصلی دسته‌بندی دامنه‌ها باشد که مراحل تبدیل و پاک‌سازی داده‌ها را پشت سر گذاشته‌اند.
@@ -90,6 +165,8 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
   - `abpextract`: فهرست‌های متنی مبتنی بر قواعد سادهٔ Adblock Plus را به مجموعه‌های داده‌ای تبدیل می‌کند که با قواعد و معناشناسی استاندارد GeoSite سازگار هستند.
   - `dnsmasqextract`: فهرست‌های متنی مبتنی بر قواعد DNSMasq را به فهرست دامنه‌هایی تبدیل می‌کند که با قواعد استاندارد GeoSite سازگار هستند.
   - `sanitizer`: مجموعه‌های دادهٔ دامنه را که شامل ورودی‌های ناسازگار با قواعد استاندارد GeoSite هستند، پاک‌سازی و تبدیل می‌کند تا با این قواعد سازگار شوند.
+  - `surgeextract`: مجموعه‌قواعد Surge را به فهرست‌هایی تبدیل می‌کند که با قواعد استاندارد GeoSite سازگار هستند.
+- [AGPL-3.0](./LICENSE-SukkaW): داده‌های Sukka Ruleset در فایل‌های `geosite-expand.dat`، `delta-reject.dat` و `delta-service.dat`. کد منبع: [SukkaW/Surge](https://github.com/SukkaW/Surge) و همین مخزن.
 
 ## سپاسگزاری
 
@@ -107,3 +184,4 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
 - [List of sanctioned domains for Iran](https://github.com/armanlife/iran-sanctioned-domains)
 - [Re:filter](https://github.com/1andrevich/Re-filter-lists)
 - [runetfreedom/russia-domains-list](https://github.com/runetfreedom/russia-domains-list)
+- [Sukka Ruleset](https://github.com/SukkaW/Surge)

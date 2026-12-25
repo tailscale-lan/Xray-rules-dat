@@ -10,3 +10,5 @@ curl -L -o ./temp/pre-acc-cn https://raw.githubusercontent.com/felixonmars/dnsma
 echo "Downloading GreatFire.org List..."
 curl -L -o ./temp/pre-greatfire-list-cn https://raw.githubusercontent.com/Loyalsoldier/cn-blocked-domain/refs/heads/release/domains.txt
 ./sanitize --inputpath ./temp/pre-greatfire-list-cn --outputname greatfire-list-cn --outputdir ./data/exp/
+# Must stay last, so that a failure of it fails this script
+bash ./scripts/bash/download-list-surge.sh
