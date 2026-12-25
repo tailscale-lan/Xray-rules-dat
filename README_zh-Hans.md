@@ -163,6 +163,7 @@ _受 GitHub Actions 工作流排队及调度机制影响，实际构建完成时
 | 伊朗白名单                                                              | `located-in-ir`        | 包含   | 包含   |
 | 伊朗扩展黑名单                                                          | `blocked-in-ir-expand` | 不包含 | 包含   |
 | 伊朗扩展白名单                                                          | `located-in-ir-expand` | 不包含 | 包含   |
+| 来自 [Sukka Ruleset](https://github.com/SukkaW/Surge) 的分类 | `reject`、`ai`、`stream`、`global` 等 | 不包含 | 包含 |
 
 分类组合、迁移指南及数据来源详见 [GeoSite 说明文档](https://github.com/XTLS/Xray-rules-dat/blob/geosite/README_zh-Hans.md)。
 
@@ -173,6 +174,8 @@ _受 GitHub Actions 工作流排队及调度机制影响，实际构建完成时
 例如，将 [delta-ru.dat](https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geosite/delta/delta-ru.dat) 与标准版 `geosite.dat` 放在同一目录，上游 domain-list-community 的分类仍可通过 `geosite:xx` 使用，俄罗斯扩展黑名单则通过 `ext:delta-ru.dat:blocked-in-ru-expand` 使用。
 
 增量 DAT 文件见 “release” 分支的 [`/geosite/delta/`](https://github.com/XTLS/Xray-rules-dat/tree/release/geosite/delta) 目录。
+
+来自 Sukka Ruleset 的分类仅由本仓库的构建提供，增量文件为 `delta-reject.dat`（`reject`、`reject-extra` 和 `reject-phishing`）与 `delta-service.dat`（其余分类）。完整分类列表及 Remnawave 用法见[本仓库的 GeoSite 文档](https://github.com/tailscale-lan/Xray-rules-dat/blob/geosite/README_zh-Hans.md)。
 
 ## 下载说明
 
@@ -283,6 +286,8 @@ GeoSite 源码、数据来源和构建说明维护在 [`geosite` 分支](https:/
 
 本项目整体适用 [GPL-3.0](./LICENSE) 许可证。部分工具（GeoSite）分别适用 [MIT](./LICENSE-GeoSite) 许可证或 [继承许可条款](./LICENSE-GeoSite-inherit)。
 
+`geosite-expand.dat`、`delta-reject.dat` 与 `delta-service.dat` 中来自 Sukka Ruleset 的数据适用 [AGPL-3.0](./LICENSE-SukkaW) 许可证。
+
 ## 致谢
 
 - GeoIP 源码从 [`Meo597/geoip@56a84321`](https://github.com/Meo597/geoip/commit/56a8432119d6f03d8689b36ac3ba9a8ed880f9cb) 分叉而来，后者分叉自 [`Loyalsoldier/geoip@b84c0db4`](https://github.com/Loyalsoldier/geoip/commit/b84c0db4ad7286eb5cec870cabf6642a156290bc)
@@ -305,3 +310,4 @@ GeoSite 源码、数据来源和构建说明维护在 [`geosite` 分支](https:/
 - [MrDevAnony/DynX-AntiBan-Domains](https://github.com/MrDevAnony/DynX-AntiBan-Domains)
 - [armanlife/iran-blocked-domains](https://github.com/armanlife/iran-blocked-domains)
 - [armanlife/iran-sanctioned-domains](https://github.com/armanlife/iran-sanctioned-domains)
+- [SukkaW/Surge](https://github.com/SukkaW/Surge)
