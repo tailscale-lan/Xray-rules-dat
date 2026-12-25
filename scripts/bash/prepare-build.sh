@@ -8,6 +8,8 @@ echo "Building GeoSite Extract-ABP..."
 go build -v -trimpath -o ./extract-abp ./tool/abpextract/main.go
 echo "Building GeoSite Extract-DNSMasq..."
 go build -v -trimpath -o ./extract-dnsmasq ./tool/dnsmasqextract/main.go
+echo "Building GeoSite Extract-Surge..."
+go build -v -trimpath -o ./extract-surge ./tool/surgeextract/main.go
 echo "Building GeoSite Sanitizer..."
 go build -v -trimpath -o ./sanitize ./tool/sanitizer/main.go
 

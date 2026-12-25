@@ -8,3 +8,4 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/felixonmars/dnsmasq-ch
 Write-Host "Downloading GreatFire.org List..."
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Loyalsoldier/cn-blocked-domain/refs/heads/release/domains.txt" -OutFile ".\temp\pre-greatfire-list-cn"
 .\sanitize.exe --inputpath ".\temp\pre-greatfire-list-cn" --outputname "greatfire-list-cn" --outputdir ".\data\exp\"
+& ".\scripts\powershell\Download-List-Surge.ps1"

@@ -40,7 +40,7 @@
 
 | Категория | Описание | Входит в | Содержит | Примечания |
 |---|---|---|---|---|
-| Индексы данных, соответствующие `domain-list-community` | Полный набор данных из `v2fly/domain-list-community` | | | Соответствующие индексы данных не изменялись и не корректировались. |
+| Индексы данных, соответствующие `domain-list-community` | Полный набор данных из `v2fly/domain-list-community` | | | Без изменений, кроме пяти категорий, дополненных правилами Sukka Ruleset, и включающих их категорий (см. ниже). |
 | `gfwlist-cn` | Данные из GFWList, преобразованные утилитой `abpextract` в соответствии с семантикой GeoSite | `blocked-in-cn`, `blocked-in-cn-expand` | | |
 | `dnsmasq-china-list` | Домены материкового Китая из `felixonmars/dnsmasq-china-list`, преобразованные утилитой `dnsmasqextract` в список доменов | `located-in-cn-expand` | | Не рекомендуется использовать одновременно с `cn`, `tld-cn` или `geosite-cn`. |
 | `greatfire-list-cn` | Данные из GreatFire.org, преобразованные проектом `Loyalsoldier/cn-blocked-domain` | `blocked-in-cn-expand` | | |
@@ -66,6 +66,81 @@
 | `located-in-ir-expand` | Расширенный белый список для Ирана | | `located-in-ir`, `iran-hosted-domains` | |
 | `located-in-ru` | Белый список для России | | `category-ru`, `available-only-in-ru` | |
 
+#### Категории из Sukka Ruleset
+
+Расширенная сборка также содержит перечисленные ниже категории, преобразованные утилитой `surgeextract` из [Sukka Ruleset](https://github.com/SukkaW/Surge). В стандартную сборку они не входят. Правила, которые нельзя выразить в GeoSite (IP, имя процесса, User-Agent, URL), пропускаются.
+
+| Категория | Описание |
+|---|---|
+| `reject` | Реклама, трекеры и вредоносное ПО |
+| `reject-extra` | Дополнительный список блокировки, используется вместе с `reject` |
+| `reject-phishing` | Фишинговые сайты |
+| `sogouinput` | Сбор данных Sogou Input; блокировка нарушает синхронизацию аккаунта и обновление словарей |
+| `cdn` | CDN статических ресурсов и объектные хранилища |
+| `stream` | Все стриминговые сервисы |
+| `stream-us` `stream-eu` `stream-jp` `stream-kr` `stream-hk` `stream-tw` `stream-biliintl` | Стриминговые сервисы по регионам; несколько правил `stream-tw` отсутствуют в `stream` |
+| `ai` | Сервисы ИИ |
+| `apple-cdn` `apple-cn` `apple-services` | CDN Apple в материковом Китае, сервисы Apple, работающие в материковом Китае, прочие сервисы Apple |
+| `icloud-private-relay` | Частный узел iCloud |
+| `microsoft-cdn` | CDN Microsoft в материковом Китае |
+| `neteasemusic` | NetEase Cloud Music |
+| `download` `game-download` | Загрузка программ, системных обновлений и игр |
+| `lan` | Домены локальной сети |
+| `domestic` `domestic-cdn` | Популярные сервисы и CDN материкового Китая |
+| `direct` | Сервисы, к которым всегда следует подключаться напрямую |
+| `global` | Популярные сервисы за пределами материкового Китая, включая около 100 доменов верхнего уровня целиком |
+| `speedtest` `microsoft` `telegram` `apple-intelligence` `gitlab` | Соответствуют исходным категориям с добавлением правил из Sukka Ruleset. Включающие их исходные категории, например `geolocation-!cn`, также увеличиваются |
+
+Размещайте `domestic` перед `global`, иначе такие домены, как `jd.hk`, совпадут с доменом верхнего уровня из `global`.
+
+Эти категории доступны и в отдельных файлах, которые можно использовать вместе со стандартной сборкой: `delta-reject.dat` содержит `reject`, `reject-extra` и `reject-phishing`, а `delta-service.dat` — остальные категории.
+
+#### Использование в Remnawave
+
+Для Remnawave Node 3.1.0 и новее добавьте в Config Profile следующий фрагмент. Узел загрузит недостающие файлы перед запуском Xray, после чего Xray будет обновлять их по расписанию. Замените теги исходящих подключений на свои.
+
+```json
+{
+  "geodata": {
+    "cron": "30 4 * * *",
+    "assets": [
+      {
+        "url": "https://raw.githubusercontent.com/tailscale-lan/Xray-rules-dat/release/geosite/delta/delta-reject.dat",
+        "file": "delta-reject.dat"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tailscale-lan/Xray-rules-dat/release/geosite/delta/delta-service.dat",
+        "file": "delta-service.dat"
+      }
+    ]
+  },
+  "routing": {
+    "rules": [
+      { "domain": ["ext:delta-reject.dat:reject"], "outboundTag": "BLOCK" },
+      { "domain": ["ext:delta-service.dat:ai", "ext:delta-service.dat:stream"], "outboundTag": "DIRECT" }
+    ]
+  }
+}
+```
+
+Указывайте здесь ссылки на `.dat`, а не на `.dat.gz`: при первой загрузке файл не распаковывается. Кроме того, первая загрузка каждого файла должна завершиться за 15 секунд, иначе Xray не запустится.
+
+Если загрузка на узле медленная или нужны все категории расширенной сборки, скачайте файл на хост и смонтируйте его. Сначала распакуйте файл, монтируйте только его, а не весь каталог, и перезапускайте контейнер после каждого обновления.
+
+```sh
+curl -fL --retry 3 -o geosite-expand.dat.gz https://raw.githubusercontent.com/tailscale-lan/Xray-rules-dat/release/geosite/geosite-expand.dat.gz
+gzip -df geosite-expand.dat.gz
+```
+
+```yaml
+services:
+  remnanode:
+    volumes:
+      - './geosite-expand.dat:/usr/local/share/xray/geosite-expand.dat:ro'
+```
+
+Затем используйте запись вида `ext:geosite-expand.dat:reject`. Файл должен появиться на всех узлах с этим Config Profile до добавления правил.
+
 ## Сборка
 
 В корне репозитория необходимо подготовить каталог `./data`. В нём должны находиться исходные файлы классификаций доменов после преобразования и очистки.
@@ -90,6 +165,8 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
   - `abpextract`: преобразует текстовые списки, использующие базовые правила Adblock Plus, в наборы данных, соответствующие стандартным правилам и семантике GeoSite.
   - `dnsmasqextract`: преобразует текстовые списки, использующие правила DNSMasq, в списки доменов, соответствующие стандартным правилам GeoSite.
   - `sanitizer`: очищает и преобразует наборы данных доменов, содержащие записи, не соответствующие стандартным правилам GeoSite, приводя их к требуемому формату.
+  - `surgeextract`: преобразует наборы правил Surge в списки, соответствующие стандартным правилам GeoSite.
+- [AGPL-3.0](./LICENSE-SukkaW): данные из Sukka Ruleset в файлах `geosite-expand.dat`, `delta-reject.dat` и `delta-service.dat`. Исходный код: [SukkaW/Surge](https://github.com/SukkaW/Surge) и этот репозиторий.
 
 ## Благодарности
 
@@ -107,3 +184,4 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
 - [List of sanctioned domains for Iran](https://github.com/armanlife/iran-sanctioned-domains)
 - [Re:filter](https://github.com/1andrevich/Re-filter-lists)
 - [runetfreedom/russia-domains-list](https://github.com/runetfreedom/russia-domains-list)
+- [Sukka Ruleset](https://github.com/SukkaW/Surge)
