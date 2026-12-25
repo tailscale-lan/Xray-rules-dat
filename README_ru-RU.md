@@ -163,6 +163,7 @@ DAT-файлы отдельных категорий находятся в ка�
 | Белый список для Ирана                                                  | `located-in-ir`                 | Есть     | Есть     |
 | Расширенный чёрный список для Ирана                                     | `blocked-in-ir-expand`          | Нет      | Есть     |
 | Расширенный белый список для Ирана                                      | `located-in-ir-expand`          | Нет      | Есть     |
+| Категории из [Sukka Ruleset](https://github.com/SukkaW/Surge) | `reject`, `ai`, `stream`, `global` и другие | Нет | Есть |
 
 Сочетания категорий, руководство по миграции и источники данных описаны в [документации GeoSite](https://github.com/XTLS/Xray-rules-dat/blob/geosite/README_ru-RU.md).
 
@@ -173,6 +174,8 @@ DAT-файлы отдельных категорий находятся в ка�
 Например, поместите [delta-ru.dat](https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geosite/delta/delta-ru.dat) в один каталог с версией Standard (`geosite.dat`). Категории исходного проекта domain-list-community по-прежнему доступны через `geosite:xx`, а расширенный чёрный список для России — через `ext:delta-ru.dat:blocked-in-ru-expand`.
 
 Дельта-файлы DAT находятся в каталоге [`/geosite/delta/`](https://github.com/XTLS/Xray-rules-dat/tree/release/geosite/delta) ветки `release`.
+
+Категории из Sukka Ruleset есть только в сборках этого репозитория; дельта-файлы — `delta-reject.dat` (`reject`, `reject-extra` и `reject-phishing`) и `delta-service.dat` (остальные категории). Полный список и порядок использования в Remnawave см. в [документации GeoSite этого репозитория](https://github.com/tailscale-lan/Xray-rules-dat/blob/geosite/README_ru-RU.md).
 
 ## Инструкции по скачиванию
 
@@ -283,6 +286,8 @@ https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/<path>
 
 Проект в целом распространяется по лицензии [GPL-3.0](./LICENSE). На отдельные инструменты (GeoSite) распространяется [лицензия MIT](./LICENSE-GeoSite) или [унаследованные условия лицензирования](./LICENSE-GeoSite-inherit).
 
+Данные из Sukka Ruleset в файлах `geosite-expand.dat`, `delta-reject.dat` и `delta-service.dat` распространяются по лицензии [AGPL-3.0](./LICENSE-SukkaW).
+
 ## Благодарности
 
 - Исходный код GeoIP — форк [`Meo597/geoip@56a84321`](https://github.com/Meo597/geoip/commit/56a8432119d6f03d8689b36ac3ba9a8ed880f9cb), который, в свою очередь, является форком [`Loyalsoldier/geoip@b84c0db4`](https://github.com/Loyalsoldier/geoip/commit/b84c0db4ad7286eb5cec870cabf6642a156290bc)
@@ -305,3 +310,4 @@ https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/<path>
 - [MrDevAnony/DynX-AntiBan-Domains](https://github.com/MrDevAnony/DynX-AntiBan-Domains)
 - [armanlife/iran-blocked-domains](https://github.com/armanlife/iran-blocked-domains)
 - [armanlife/iran-sanctioned-domains](https://github.com/armanlife/iran-sanctioned-domains)
+- [SukkaW/Surge](https://github.com/SukkaW/Surge)

@@ -163,6 +163,7 @@ The Full edition includes the following 250 country and territory categories.
 | Iran whitelist                                                          | `located-in-ir`        | Included     | Included |
 | Expanded Iran blacklist                                                 | `blocked-in-ir-expand` | Not included | Included |
 | Expanded Iran whitelist                                                 | `located-in-ir-expand` | Not included | Included |
+| Categories from [Sukka's Ruleset](https://github.com/SukkaW/Surge) | `reject`, `ai`, `stream`, `global`, and more | Not included | Included |
 
 For category combinations, migration guidance, and data sources, see the [GeoSite documentation](https://github.com/XTLS/Xray-rules-dat/blob/geosite/README.md).
 
@@ -173,6 +174,8 @@ If you need expanded data for only a few regions, download the corresponding del
 For example, place [delta-ru.dat](https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geosite/delta/delta-ru.dat) in the same directory as GeoSite Standard (`geosite.dat`). Upstream domain-list-community categories remain available through `geosite:xx`, and the expanded Russia blacklist through `ext:delta-ru.dat:blocked-in-ru-expand`.
 
 Delta DAT files are available in the [`/geosite/delta/`](https://github.com/XTLS/Xray-rules-dat/tree/release/geosite/delta) directory on the `release` branch.
+
+The categories from Sukka's Ruleset are available in this repository's builds only, as `delta-reject.dat` (`reject`, `reject-extra`, and `reject-phishing`) and `delta-service.dat` (the rest). For the full list and for use with Remnawave, see [this repository's GeoSite documentation](https://github.com/tailscale-lan/Xray-rules-dat/blob/geosite/README.md).
 
 ## Download instructions
 
@@ -283,6 +286,8 @@ GeoSite source code, data sources, and build instructions are maintained on the 
 
 The project as a whole is licensed under [GPL-3.0](./LICENSE). Some tools (GeoSite) are separately covered by the [MIT license](./LICENSE-GeoSite) or [inherited license terms](./LICENSE-GeoSite-inherit).
 
+The data from Sukka's Ruleset in `geosite-expand.dat`, `delta-reject.dat`, and `delta-service.dat` is licensed under [AGPL-3.0](./LICENSE-SukkaW).
+
 ## Acknowledgments
 
 - GeoIP source code was forked from [`Meo597/geoip@56a84321`](https://github.com/Meo597/geoip/commit/56a8432119d6f03d8689b36ac3ba9a8ed880f9cb), which was forked from [`Loyalsoldier/geoip@b84c0db4`](https://github.com/Loyalsoldier/geoip/commit/b84c0db4ad7286eb5cec870cabf6642a156290bc)
@@ -305,3 +310,4 @@ The project as a whole is licensed under [GPL-3.0](./LICENSE). Some tools (GeoSi
 - [MrDevAnony/DynX-AntiBan-Domains](https://github.com/MrDevAnony/DynX-AntiBan-Domains)
 - [armanlife/iran-blocked-domains](https://github.com/armanlife/iran-blocked-domains)
 - [armanlife/iran-sanctioned-domains](https://github.com/armanlife/iran-sanctioned-domains)
+- [SukkaW/Surge](https://github.com/SukkaW/Surge)

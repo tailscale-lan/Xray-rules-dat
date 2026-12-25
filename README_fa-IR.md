@@ -163,6 +163,7 @@ _به دلیل صف گردش‌کارها و سازوکار زمان‌بندی 
 | فهرست سفید ایران                                                        | `located-in-ir`          | دارد      | دارد        |
 | فهرست سیاه گسترش‌یافتهٔ ایران                                           | `blocked-in-ir-expand`   | ندارد     | دارد        |
 | فهرست سفید گسترش‌یافتهٔ ایران                                           | `located-in-ir-expand`   | ندارد     | دارد        |
+| دسته‌بندی‌های [Sukka Ruleset](https://github.com/SukkaW/Surge) | `reject`، `ai`، `stream`، `global` و موارد دیگر | ندارد | دارد |
 
 برای ترکیب دسته‌ها، راهنمای مهاجرت و منابع داده، [مستندات GeoSite](https://github.com/XTLS/Xray-rules-dat/blob/geosite/README_fa-IR.md) را ببینید.
 
@@ -173,6 +174,8 @@ _به دلیل صف گردش‌کارها و سازوکار زمان‌بندی 
 برای مثال، [delta-ru.dat](https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/geosite/delta/delta-ru.dat) را در همان پوشهٔ نسخهٔ استاندارد `geosite.dat` قرار دهید. دسته‌های پروژهٔ بالادستی domain-list-community همچنان با `geosite:xx` و فهرست سیاه گسترش‌یافتهٔ روسیه با `ext:delta-ru.dat:blocked-in-ru-expand` قابل استفاده‌اند.
 
 فایل‌های افزایشی DAT در پوشهٔ [`/geosite/delta/`](https://github.com/XTLS/Xray-rules-dat/tree/release/geosite/delta) از شاخهٔ `release` قرار دارند.
+
+دسته‌بندی‌های Sukka Ruleset فقط در خروجی‌های همین مخزن موجودند و فایل‌های افزایشی آن‌ها `delta-reject.dat` (شامل `reject`، `reject-extra` و `reject-phishing`) و `delta-service.dat` (بقیهٔ دسته‌ها) هستند. فهرست کامل و روش استفاده در Remnawave در [مستندات GeoSite همین مخزن](https://github.com/tailscale-lan/Xray-rules-dat/blob/geosite/README_fa-IR.md) آمده است.
 
 ## راهنمای دانلود
 
@@ -283,6 +286,8 @@ https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/<path>
 
 این پروژه در مجموع تحت مجوز [GPL-3.0](./LICENSE) منتشر می‌شود. برخی ابزارها (GeoSite) به‌صورت جداگانه تحت [مجوز MIT](./LICENSE-GeoSite) یا [شرایط مجوز به‌ارث‌رسیده](./LICENSE-GeoSite-inherit) قرار دارند.
 
+داده‌های Sukka Ruleset در فایل‌های `geosite-expand.dat`، `delta-reject.dat` و `delta-service.dat` تحت مجوز [AGPL-3.0](./LICENSE-SukkaW) قرار دارند.
+
 ## قدردانی
 
 - کد منبع GeoIP از [`Meo597/geoip@56a84321`](https://github.com/Meo597/geoip/commit/56a8432119d6f03d8689b36ac3ba9a8ed880f9cb) منشعب شده است؛ این پروژه نیز از [`Loyalsoldier/geoip@b84c0db4`](https://github.com/Loyalsoldier/geoip/commit/b84c0db4ad7286eb5cec870cabf6642a156290bc) منشعب شده بود
@@ -305,3 +310,4 @@ https://raw.githubusercontent.com/XTLS/Xray-rules-dat/release/<path>
 - [MrDevAnony/DynX-AntiBan-Domains](https://github.com/MrDevAnony/DynX-AntiBan-Domains)
 - [armanlife/iran-blocked-domains](https://github.com/armanlife/iran-blocked-domains)
 - [armanlife/iran-sanctioned-domains](https://github.com/armanlife/iran-sanctioned-domains)
+- [SukkaW/Surge](https://github.com/SukkaW/Surge)
