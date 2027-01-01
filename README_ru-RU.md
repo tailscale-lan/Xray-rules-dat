@@ -20,7 +20,7 @@
 
 | Категория | Описание | Входит в | Содержит | Примечания |
 |---|---|---|---|---|
-| Индексы данных, соответствующие `domain-list-community` | Полный набор данных из `v2fly/domain-list-community` | | | Соответствующие индексы данных не изменялись и не корректировались. |
+| Индексы данных, соответствующие `domain-list-community` | Полный набор данных из `v2fly/domain-list-community` | | | В некоторые из них добавлены домены из SukkaW/Surge, см. ниже. |
 | `gfwlist-cn` | Данные из GFWList, преобразованные утилитой `abpextract` в соответствии с семантикой GeoSite | `blocked-in-cn` | | |
 | `iran-hosted-domains-lite` | Проверенный набор доменов из `Chocolate4U/Iran-v2ray-rules`, предназначенный для обхода ограничений внутри Ирана | `located-in-ir` | | Соответствует категории `category-ir` в `Chocolate4U/Iran-v2ray-rules`. |
 | `dynx-antiban-domains` | MrDevAnony/DynX-AntiBan-Domains | `blocked-in-ir` | | |
@@ -40,7 +40,7 @@
 
 | Категория | Описание | Входит в | Содержит | Примечания |
 |---|---|---|---|---|
-| Индексы данных, соответствующие `domain-list-community` | Полный набор данных из `v2fly/domain-list-community` | | | Соответствующие индексы данных не изменялись и не корректировались. |
+| Индексы данных, соответствующие `domain-list-community` | Полный набор данных из `v2fly/domain-list-community` | | | В некоторые из них добавлены домены из SukkaW/Surge, см. ниже. |
 | `gfwlist-cn` | Данные из GFWList, преобразованные утилитой `abpextract` в соответствии с семантикой GeoSite | `blocked-in-cn`, `blocked-in-cn-expand` | | |
 | `dnsmasq-china-list` | Домены материкового Китая из `felixonmars/dnsmasq-china-list`, преобразованные утилитой `dnsmasqextract` в список доменов | `located-in-cn-expand` | | Не рекомендуется использовать одновременно с `cn`, `tld-cn` или `geosite-cn`. |
 | `greatfire-list-cn` | Данные из GreatFire.org, преобразованные проектом `Loyalsoldier/cn-blocked-domain` | `blocked-in-cn-expand` | | |
@@ -66,6 +66,17 @@
 | `located-in-ir-expand` | Расширенный белый список для Ирана | | `located-in-ir`, `iran-hosted-domains` | |
 | `located-in-ru` | Белый список для России | | `category-ru`, `available-only-in-ru` | |
 
+### Домены из SukkaW/Surge
+
+При сборке обеих редакций списки доменов [SukkaW/Surge](https://github.com/SukkaW/Surge) добавляются в существующие категории, в основном: `category-speedtest`, `category-cdn-!cn`, `category-ai-!cn`, `category-entertainment`, `category-dev`, `category-netdisk-!cn`, `category-game-platforms-download`, `category-pt`, `category-scholar-!cn`, `private`, `apple`, `microsoft`, `geolocation-cn`, `geolocation-!cn`. Правила сопоставления заданы в [`tasks/sukka.json`](./tasks/sukka.json).
+
+- Домены статических ресурсов зарубежных сайтов (изображения, скрипты, шрифты, видео, объектные хранилища) добавляются в `category-cdn-!cn` с атрибутом `@static`. Они редко вызывают проверки и CAPTCHA, поэтому `geosite:category-cdn-!cn@static` можно направлять через более дешёвый исходящий канал. Это правило нужно размещать раньше правила для `geolocation-!cn`. Без `@static` категория содержит и домены самих CDN-провайдеров, например `challenges.cloudflare.com`.
+- Домены стриминговых сервисов с региональными ограничениями в `category-entertainment` имеют атрибут `@hk`, `@tw`, `@jp`, `@kr`, `@us` или `@eu`, например `geosite:category-entertainment@jp`. Домен может относиться к нескольким регионам, тогда срабатывает первое подходящее правило.
+- Списки блокировки рекламы, личные списки и списки IP не добавляются.
+- Пропускаются домены, противоречащие существующим категориям CN / не-CN, домены верхнего уровня целиком и слишком широкие ключевые слова.
+- CDN-домены Apple и Microsoft, доступные напрямую в материковом Китае, имеют атрибут `@cn`, например `geosite:apple@cn`.
+- Домены, которые не удалось классифицировать, не добавляются и выводятся в журнал сборки. Если список отсутствует или неожиданно мал, сборка прерывается.
+
 ## Сборка
 
 В корне репозитория необходимо подготовить каталог `./data`. В нём должны находиться исходные файлы классификаций доменов после преобразования и очистки.
@@ -90,6 +101,8 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
   - `abpextract`: преобразует текстовые списки, использующие базовые правила Adblock Plus, в наборы данных, соответствующие стандартным правилам и семантике GeoSite.
   - `dnsmasqextract`: преобразует текстовые списки, использующие правила DNSMasq, в списки доменов, соответствующие стандартным правилам GeoSite.
   - `sanitizer`: очищает и преобразует наборы данных доменов, содержащие записи, не соответствующие стандартным правилам GeoSite, приводя их к требуемому формату.
+  - `sukkamerge`: добавляет списки доменов SukkaW/Surge в соответствующие категории.
+- [AGPL-3.0](https://github.com/SukkaW/Surge/blob/master/LICENSE): Добавленные данные SukkaW/Surge
 
 ## Благодарности
 
@@ -107,3 +120,4 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
 - [List of sanctioned domains for Iran](https://github.com/armanlife/iran-sanctioned-domains)
 - [Re:filter](https://github.com/1andrevich/Re-filter-lists)
 - [runetfreedom/russia-domains-list](https://github.com/runetfreedom/russia-domains-list)
+- [SukkaW/Surge](https://github.com/SukkaW/Surge)

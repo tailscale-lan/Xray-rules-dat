@@ -10,3 +10,4 @@ curl -L -o ./temp/pre-acc-cn https://raw.githubusercontent.com/felixonmars/dnsma
 echo "Downloading GreatFire.org List..."
 curl -L -o ./temp/pre-greatfire-list-cn https://raw.githubusercontent.com/Loyalsoldier/cn-blocked-domain/refs/heads/release/domains.txt
 ./sanitize --inputpath ./temp/pre-greatfire-list-cn --outputname greatfire-list-cn --outputdir ./data/exp/
+bash ./scripts/bash/merge-list-sukka.sh || exit 1

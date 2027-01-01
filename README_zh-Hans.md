@@ -20,7 +20,7 @@ GeoSite 数据的精准程度与覆盖程度，会对基于域名的分流效果
 
 | 内容 | 描述 | 包含于 | 包含 | 备注 |
 |----|----|----|----|----|
-| 与 domain-list-community 一致的数据索引 | 来自 v2fly/domain-list-community 的完整数据 | | | 未对相关数据索引进行改动或调整 |
+| 与 domain-list-community 一致的数据索引 | 来自 v2fly/domain-list-community 的完整数据 | | | 部分索引并入了 SukkaW/Surge 的域名，见下文 |
 | `gfwlist-cn` | 来自 GFWList 的数据，经过 abpextract 转换为 GeoSite 语义 | `blocked-in-cn` | | |
 | `iran-hosted-domains-lite` | 来自 Chocolate4U/Iran-v2ray-rules 中经过有效性检查的用于绕过伊朗境内的域名集合 | `located-in-ir` | | 与 Chocolate4U/Iran-v2ray-rules 中 `category-ir` 一致 |
 | `dynx-antiban-domains` | MrDevAnony/DynX-AntiBan-Domains | `blocked-in-ir` | | |
@@ -40,7 +40,7 @@ GeoSite 数据的精准程度与覆盖程度，会对基于域名的分流效果
 
 | 内容 | 描述 | 包含于 | 包含 | 备注 |
 |----|----|----|----|----|
-| 与 domain-list-community 一致的数据索引 | 来自 v2fly/domain-list-community 的完整数据 | | | 未对相关数据索引进行改动或调整 |
+| 与 domain-list-community 一致的数据索引 | 来自 v2fly/domain-list-community 的完整数据 | | | 部分索引并入了 SukkaW/Surge 的域名，见下文 |
 | `gfwlist-cn` | 来自 GFWList 的数据，经过 abpextract 转换为 GeoSite 语义 | `blocked-in-cn` `blocked-in-cn-expand` | | |
 | `dnsmasq-china-list` | 来自 felixonmars/dnsmasq-china-list 中的中国大陆域名数据，经过 dnsmasqextract 转换为域名数据列表 | `located-in-cn-expand` | | 不建议与 `cn` `tld-cn` `geosite-cn` 同时使用 |
 | `greatfire-list-cn` | 来自 GreatFire.org 的数据，由 Loyalsoldier/cn-blocked-domain 转换 | `blocked-in-cn-expand` | | |
@@ -66,6 +66,17 @@ GeoSite 数据的精准程度与覆盖程度，会对基于域名的分流效果
 | `located-in-ir-expand` | 伊朗扩展白名单 | | `located-in-ir` `iran-hosted-domains` | |
 | `located-in-ru` | 俄罗斯白名单 | | `category-ru` `available-only-in-ru` | |
 
+### 并入的 SukkaW/Surge 域名
+
+两个版本在构建时都会把 [SukkaW/Surge](https://github.com/SukkaW/Surge) 的域名列表并入已有分类，主要包括：`category-speedtest`、`category-cdn-!cn`、`category-ai-!cn`、`category-entertainment`、`category-dev`、`category-netdisk-!cn`、`category-game-platforms-download`、`category-pt`、`category-scholar-!cn`、`private`、`apple`、`microsoft`、`geolocation-cn`、`geolocation-!cn`。映射规则见 [`tasks/sukka.json`](./tasks/sukka.json)。
+
+- 境外网站的静态资源域名（图片、脚本、字体、视频、对象存储等）并入 `category-cdn-!cn`，并带有 `@static` 属性。这类域名很少触发风控或人机验证，可用 `geosite:category-cdn-!cn@static` 单独分流到更便宜的出口。这条规则要放在 `geolocation-!cn` 之前。不带 `@static` 时，该分类还包含 `challenges.cloudflare.com` 等 CDN 厂商域名。
+- `category-entertainment` 中有地区限制的流媒体域名带有 `@hk`、`@tw`、`@jp`、`@kr`、`@us` 或 `@eu` 属性，可用 `geosite:category-entertainment@jp` 等方式引用。同一域名可能属于多个地区，此时以先匹配到的规则为准。
+- 不并入广告拦截列表、个人规则和 IP 列表。
+- 跳过与现有国内/境外分类冲突的域名、整段顶级域名以及过宽的关键词。
+- 中国大陆可直连的苹果和微软 CDN 域名带有 `@cn` 属性，可用 `geosite:apple@cn` 等方式引用。
+- 无法判断类型的域名不会并入，只列在构建日志中。列表缺失或条数异常偏少时，构建会中止。
+
 ## 构建
 
 在仓库根目录准备 `./data` 目录，目录中应包含经过转换与清洗的原始分类数据文件。其中，`./predata/std` 与 `./predata/exp` 中包含的内容分别为标准版附加索引以及扩展版附加索引，须在数据目录中存在相关分类的情况下方可复制到 `./data` 下启用这些附加索引。
@@ -88,6 +99,8 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
   - abpextract：此工具将使用简单 AdBlock Plus 规则编码的文本列表转换成符合 GeoSite 标准规则及语义的数据列表
   - dnsmasqextract：此工具将使用 DNSMasq 规则编码的文本列表转换成符合 GeoSite 标准规则的数据列表
   - sanitizer：此工具将包含不符合 GeoSite 标准规则的数据列表进行数据清洗及转换使其符合标准规则
+  - sukkamerge：此工具将 SukkaW/Surge 的域名列表并入对应分类
+- [AGPL-3.0](https://github.com/SukkaW/Surge/blob/master/LICENSE)：并入的 SukkaW/Surge 数据
 
 ## 致谢
 
@@ -105,3 +118,4 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
 - [List of sanctioned domains for Iran](https://github.com/armanlife/iran-sanctioned-domains)
 - [Re:filter](https://github.com/1andrevich/Re-filter-lists)
 - [runetfreedom/russia-domains-list](https://github.com/runetfreedom/russia-domains-list)
+- [SukkaW/Surge](https://github.com/SukkaW/Surge)

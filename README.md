@@ -20,7 +20,7 @@ The verification build (`validation.dat`) contains only data sourced from `v2fly
 
 | Entry | Description | Included In | Includes | Notes |
 |---|---|---|---|---|
-| Data indices matching `domain-list-community` | Complete dataset from `v2fly/domain-list-community` | | | No modifications or adjustments have been made to the corresponding data indices. |
+| Data indices matching `domain-list-community` | Complete dataset from `v2fly/domain-list-community` | | | Domains from SukkaW/Surge are merged into some of them, see below. |
 | `gfwlist-cn` | Data sourced from GFWList, converted into GeoSite-compatible semantics by `abpextract` | `blocked-in-cn` | | |
 | `iran-hosted-domains-lite` | A validated set of domains inside Iran, sourced from `Chocolate4U/Iran-v2ray-rules` | `located-in-ir` | | Matches `category-ir` in `Chocolate4U/Iran-v2ray-rules`. |
 | `dynx-antiban-domains` | MrDevAnony/DynX-AntiBan-Domains | `blocked-in-ir` | | |
@@ -40,7 +40,7 @@ The verification build (`validation.dat`) contains only data sourced from `v2fly
 
 | Entry | Description | Included In | Includes | Notes |
 |---|---|---|---|---|
-| Data indices matching `domain-list-community` | Complete dataset from `v2fly/domain-list-community` | | | No modifications or adjustments have been made to the corresponding data indices. |
+| Data indices matching `domain-list-community` | Complete dataset from `v2fly/domain-list-community` | | | Domains from SukkaW/Surge are merged into some of them, see below. |
 | `gfwlist-cn` | Data sourced from GFWList, converted into GeoSite-compatible semantics by `abpextract` | `blocked-in-cn`, `blocked-in-cn-expand` | | |
 | `dnsmasq-china-list` | Mainland China domain data from `felixonmars/dnsmasq-china-list`, converted into a domain list by `dnsmasqextract` | `located-in-cn-expand` | | Not recommended for simultaneous use with `cn`, `tld-cn`, or `geosite-cn`. |
 | `greatfire-list-cn` | Data sourced from GreatFire.org and converted by `Loyalsoldier/cn-blocked-domain` | `blocked-in-cn-expand` | | |
@@ -66,6 +66,17 @@ The verification build (`validation.dat`) contains only data sourced from `v2fly
 | `located-in-ir-expand` | Expanded Iran whitelist | | `located-in-ir`, `iran-hosted-domains` | |
 | `located-in-ru` | Russia whitelist | | `category-ru`, `available-only-in-ru` | |
 
+### Domains merged from SukkaW/Surge
+
+Both editions merge the domain lists of [SukkaW/Surge](https://github.com/SukkaW/Surge) into the existing categories at build time, mainly: `category-speedtest`, `category-cdn-!cn`, `category-ai-!cn`, `category-entertainment`, `category-dev`, `category-netdisk-!cn`, `category-game-platforms-download`, `category-pt`, `category-scholar-!cn`, `private`, `apple`, `microsoft`, `geolocation-cn`, `geolocation-!cn`. The mapping is defined in [`tasks/sukka.json`](./tasks/sukka.json).
+
+- Static asset domains of websites outside mainland China (images, scripts, fonts, videos, object storage) are merged into `category-cdn-!cn` with the `@static` attribute. They rarely trigger risk control or CAPTCHAs, so `geosite:category-cdn-!cn@static` can use a cheaper outbound. Put that rule before the one for `geolocation-!cn`. Without `@static`, the category also has the domains of CDN vendors, such as `challenges.cloudflare.com`.
+- Region-restricted streaming domains in `category-entertainment` carry the `@hk`, `@tw`, `@jp`, `@kr`, `@us` or `@eu` attribute, e.g. `geosite:category-entertainment@jp`. A domain may have several regions, in which case the first matching rule wins.
+- Ad-blocking lists, personal lists and IP lists are not merged.
+- Domains that contradict an existing CN / non-CN category, bare TLDs and overly broad keywords are skipped.
+- CDN domains of Apple and Microsoft that are directly reachable in mainland China carry the `@cn` attribute, e.g. `geosite:apple@cn`.
+- Domains that no rule can classify are not merged and are reported in the build log. The build is aborted if a list is missing or unexpectedly short.
+
 ## Build
 
 Prepare a `./data` directory at the repository root. This directory must contain the source classification files after conversion and sanitization.
@@ -90,6 +101,8 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
   - `abpextract`: Converts text lists encoded using basic Adblock Plus rules into datasets conforming to GeoSite's standard rules and semantics.
   - `dnsmasqextract`: Converts text lists encoded using DNSMasq rules into domain datasets conforming to GeoSite's standard rules.
   - `sanitizer`: Sanitizes and transforms domain datasets containing entries that do not conform to GeoSite's standard rules, bringing them into compliance.
+  - `sukkamerge`: Merges the domain lists of SukkaW/Surge into the matching categories.
+- [AGPL-3.0](https://github.com/SukkaW/Surge/blob/master/LICENSE): The merged SukkaW/Surge data
 
 ## Acknowledgments
 
@@ -107,3 +120,4 @@ go run ./main.go --datapath ./data --datprofile ./tasks/expand.json --outputdir 
 - [List of sanctioned domains for Iran](https://github.com/armanlife/iran-sanctioned-domains)
 - [Re:filter](https://github.com/1andrevich/Re-filter-lists)
 - [runetfreedom/russia-domains-list](https://github.com/runetfreedom/russia-domains-list)
+- [SukkaW/Surge](https://github.com/SukkaW/Surge)
