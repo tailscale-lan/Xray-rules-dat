@@ -8,6 +8,8 @@ Write-Host "Building GeoSite Extract-DNSMasq..."
 go build -v -trimpath -o ".\extract-dnsmasq.exe" ".\tool\dnsmasqextract\main.go"
 Write-Host "Building GeoSite Sanitizer..."
 go build -v -trimpath -o ".\sanitize.exe" ".\tool\sanitizer\main.go"
+Write-Host "Building GeoSite Merge-Sukka..."
+go build -v -trimpath -o ".\merge-sukka.exe" ".\tool\sukkamerge"
 
 Write-Host "Preparing directories..."
 Rename-Item -Path ".\predata" -NewName "data"

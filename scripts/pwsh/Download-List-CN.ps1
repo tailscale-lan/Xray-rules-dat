@@ -8,3 +8,12 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/felixonmars/dnsmasq-ch
 Write-Host "Downloading GreatFire.org List..."
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Loyalsoldier/cn-blocked-domain/refs/heads/release/domains.txt" -OutFile ".\temp\pre-greatfire-list-cn"
 .\sanitize.exe --inputpath ".\temp\pre-greatfire-list-cn" --outputname "greatfire-list-cn" --outputdir ".\data\exp\"
+Write-Host "Merging SukkaW/Surge lists..."
+git clone --quiet --depth 1 "https://github.com/SukkaLab/ruleset.skk.moe.git" ".\temp\sukka-ruleset"
+if ($LASTEXITCODE -ne 0) { exit 1 }
+git clone --quiet --depth 1 "https://github.com/SukkaW/Surge.git" ".\temp\sukka-source"
+if ($LASTEXITCODE -ne 0) { exit 1 }
+foreach ($edition in "std", "exp") {
+    .\merge-sukka.exe --datapath ".\data\$edition" --listpath ".\temp\sukka-ruleset\List" --sourcepath ".\temp\sukka-source\Source" --config ".\tasks\sukka.json"
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+}

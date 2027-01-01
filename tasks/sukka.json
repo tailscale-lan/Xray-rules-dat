@@ -1,0 +1,82 @@
+{
+	"cn_lists": ["tld-cn", "geolocation-cn"],
+	"non_cn_lists": ["geolocation-!cn"],
+	"owner_exclude": ["akamai", "aws", "azure", "cloudflare", "fastly", "google-registry-tld",
+		"gfwlist-cn", "greatfire-list-cn", "dnsmasq-china-list"],
+	"owner_exclude_prefixes": ["tld-", "geolocation-", "category-ads"],
+	"ignored": [
+		"domainset/reject*", "non_ip/reject*", "non_ip/sogouinput",
+		"non_ip/my_*", "non_ip/cloudmounter", "non_ip/global_plus", "non_ip/stream_biliintl", "non_ip/apple_cdn"
+	],
+	"lists": [
+		{"name": "non_ip/domestic", "min": 450, "rules": [{"target": "geolocation-cn"}]},
+		{"name": "non_ip/domestic_cdn", "min": 70, "rules": [{"target": "geolocation-cn"}]},
+		{"name": "non_ip/global", "min": 600, "rules": [{"target": "geolocation-!cn"}]},
+		{"name": "domainset/speedtest", "min": 1000, "rules": [{"target": "category-speedtest"}]},
+		{"name": "domainset/cdn", "min": 2300, "rules": [{"target": "category-cdn-!cn", "attr": "static"}]},
+		{"name": "non_ip/cdn", "min": 40, "keywords": true, "rules": [{"target": "category-cdn-!cn", "attr": "static"}]},
+		{"name": "non_ip/ai", "min": 30, "skip": ["api.github.com"], "rules": [{"target": "category-ai-!cn"}]},
+		{"name": "non_ip/telegram", "min": 5, "rules": [{"target": "telegram"}]},
+		{"name": "non_ip/apple_services", "min": 5, "rules": [{"target": "apple"}]},
+		{"name": "domainset/apple_cdn", "min": 70, "rules": [{"target": "apple", "attr": "cn"}]},
+		{"name": "non_ip/apple_cn", "min": 3, "rules": [{"target": "apple", "attr": "cn"}]},
+		{"name": "non_ip/apple_intelligence", "min": 1, "rules": [{"target": "apple-intelligence"}]},
+		{"name": "domainset/icloud_private_relay", "min": 1, "rules": [{"target": "icloudprivaterelay"}]},
+		{"name": "non_ip/microsoft_cdn", "min": 20, "rules": [{"target": "microsoft", "attr": "cn"}]},
+		{"name": "non_ip/microsoft", "min": 40, "rules": [
+			{"match": "^edgesuite\\.net$", "target": "akamai"},
+			{"match": "^(uservoice\\.com|omniroot\\.com|public-trust\\.com)$", "target": "geolocation-!cn"},
+			{"target": "microsoft"}
+		]},
+		{"name": "non_ip/neteasemusic", "min": 1, "rules": [{"target": "netease"}]},
+		{"name": "non_ip/gitlab", "min": 1, "rules": [{"target": "gitlab"}]},
+		{"name": "domainset/game-download", "min": 20, "rules": [{"target": "category-game-platforms-download"}]},
+		{"name": "non_ip/lan", "min": 20, "rules": [{"target": "private"}]},
+		{"name": "domainset/download", "min": 900, "source": "domainset/download.conf", "rules": [
+			{"in_list": "domainset/game-download", "target": "category-game-platforms-download"},
+			{"match": "blizz|steam|epicgames|xbox|playstation|nintendo|bethesda|rockstar|gog-cdn|origin-a|hikarifield|riotcdn|garena|swtor", "target": "category-game-platforms-download"},
+			{"section": ["Internet Archive"], "target": "category-web-archive"},
+			{"section": ["File Hosting", "File Pastebin / File Share", "PikPak"], "target": "category-netdisk-!cn"},
+			{"match": "pixeldrain|gofile|\\.filen(-\\d+)?\\.|\\bmega\\.(nz|io|co\\.nz)$|fuwamofu|pikpak|mediafire", "target": "category-netdisk-!cn"},
+			{"section": ["Object Storage"], "target": "category-cdn-!cn", "attr": "static"},
+			{"match": "(^|[.-])s3[.-].*amazonaws\\.com", "target": "category-cdn-!cn", "attr": "static"},
+			{"section": ["(none)"], "match": "(^|[.-])s3[.-]|storage|(^|\\.)oss|blob|spaces|objects|(^|\\.)r2\\.|(^|\\.)cos|backblazeb2", "target": "category-cdn-!cn", "attr": "static"},
+			{"section": ["Open Source Mirrors", "Linux Distro", "RedoxOS", "FydeOS", "FreeBSD", "Code Registry"], "target": "category-dev"},
+			{"match": "^mirror\\.|debian|freebsd", "target": "category-dev"},
+			{"match": "uptodown", "target": "category-android-app-download"},
+			{"owner": true},
+			{"match": "openvsx|pstmn|circle|cypress|nwjs|iterm2|todesktop|warp\\.dev|orbstack|webvm|xpipe|proxyman|azul|verdaccio|portainer|min\\.io|cue\\.im|heycue|ghostty|arcbox|openh264|netbird|netboot|powerdns|reactos|hf\\.co|astral|figma|ghfast|ghgo|ghp\\.ci|dataflare|mokeedev|pixelexperience|paranoidandroid|lineageos|evolution-x|twrp|orangefox|x-wrt|xiph|gimp|nodecdn|virtfusion|oneget|devmate|umbrel|truenas|fcitx", "target": "category-dev"},
+			{"section": ["Software Download/Updating", "Misc Software", "SukkaW", "VirusTotal", "UpToDown", "Google", "Broadcom"], "target": "geolocation-!cn"}
+		]},
+		{"name": "non_ip/download", "min": 1, "rules": [
+			{"match": "backblazeb2", "target": "category-cdn-!cn", "attr": "static"},
+			{"match": "pikpak|mediafire", "target": "category-netdisk-!cn"},
+			{"match": "debian|freebsd", "target": "category-dev"},
+			{"owner": true},
+			{"match": "comaps", "target": "geolocation-!cn"}
+		]},
+		{"name": "non_ip/direct", "min": 80, "source": "non_ip/direct.conf", "rules": [
+			{"section": ["PT"], "target": "category-pt"},
+			{"section": ["Academic"], "target": "category-scholar-!cn"},
+			{"match": "^mirrorlist\\.cdn\\.skk\\.moe$", "target": "category-dev"},
+			{"match": "^127\\.skk\\.moe$", "target": "private"},
+			{"match": "^public\\.localsend\\.org$", "target": "geolocation-!cn"},
+			{"match": "^(captive\\.apple\\.com|injections\\.adguard\\.org)$", "owner": true},
+			{"section": ["(none)"], "target": "private"},
+			{"owner": true}
+		]},
+		{"name": "non_ip/stream", "min": 130, "rules": [
+			{"match": "^(mangafox\\.me|fanfox\\.net)$", "target": "category-acg"},
+			{"match": "pornhub|phprcdn", "target": "category-porn"},
+			{"match": "^hbo", "target": "hbo"},
+			{"match": "^sho\\.com$", "target": "showtimeanytime"},
+			{"target": "category-entertainment"}
+		]},
+		{"name": "non_ip/stream_hk", "min": 1, "rules": [{"target": "category-entertainment", "attr": "hk"}]},
+		{"name": "non_ip/stream_tw", "min": 1, "rules": [{"match": "^(mangafox\\.me|fanfox\\.net)$", "target": "category-acg"}, {"target": "category-entertainment", "attr": "tw"}]},
+		{"name": "non_ip/stream_jp", "min": 1, "rules": [{"target": "category-entertainment", "attr": "jp"}]},
+		{"name": "non_ip/stream_kr", "min": 1, "rules": [{"target": "category-entertainment", "attr": "kr"}]},
+		{"name": "non_ip/stream_us", "min": 1, "rules": [{"target": "category-entertainment", "attr": "us"}]},
+		{"name": "non_ip/stream_eu", "min": 1, "rules": [{"target": "category-entertainment", "attr": "eu"}]}
+	]
+}

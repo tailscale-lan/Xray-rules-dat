@@ -10,6 +10,8 @@ echo "Building GeoSite Extract-DNSMasq..."
 go build -v -trimpath -o ./extract-dnsmasq ./tool/dnsmasqextract/main.go
 echo "Building GeoSite Sanitizer..."
 go build -v -trimpath -o ./sanitize ./tool/sanitizer/main.go
+echo "Building GeoSite Merge-Sukka..."
+go build -v -trimpath -o ./merge-sukka ./tool/sukkamerge
 
 echo "Preparing directories..."
 mv ./predata ./data
